@@ -1,0 +1,14 @@
+[Unit]
+Description=Local AI CRUD API
+After=network.target ollama.service
+Requires=ollama.service
+
+[Service]
+User=herly
+WorkingDirectory=/home/herly/local-ai-api
+ExecStart=/home/herly/local-ai-api/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
